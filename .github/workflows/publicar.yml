@@ -1,0 +1,63 @@
+name: Publicar Zorvath — El Planeta Púrpura v2.0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar sitio y restaurar iconos/APK firmado
+        run: |
+          mkdir -p _site/app
+          for item in index.html descarga.html manifest.json sw.js icon.svg LICENSE AUTORIA.md README.md; do
+            cp -r "$item" _site/
+          done
+          cp app/index.html _site/app/index.html
+          python3 scripts/decode-assets.py _site
+          sha256sum zorvath-el-planeta-purpura.apk | tee apk-sha256.txt
+          ls -lh zorvath-el-planeta-purpura.apk _site/index.html _site/app/index.html _site/descarga.html
+
+      - name: Activar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publicar APK Android v2.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0
+          name: Zorvath — El Planeta Púrpura v2.0
+          body: |
+            Descarga para Android de Zorvath — El Planeta Púrpura v2.0 · Nace la mitología.
+            Las criaturas nombran lugares, distinguen las fases de Bri (luna), dicen lo que sienten, usan verbos, se dividen en exploradoras y guardianas, cooperan con la Semilla Estrella, viven la Luna de Cristal y se cuentan historias. Bri + Sso = BriSso, el néctar de luna. Diccionario e historias en el botón 📖. Se instala encima de la v1.0 conservando tu planeta guardado.
+            © 2026 Héctor Valencia. Gratis.
+            SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
+          files: |
+            zorvath-el-planeta-purpura.apk
+            apk-sha256.txt
