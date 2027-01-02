@@ -49,6 +49,15 @@
   #ui .titulo .dia { color: #ffd94d; }
   #ui b { color: #c9f7ff; font-weight: 700; }
   #palabras { color: #ffd94d; font-weight: 700; }
+  #momento { color: #c9f7ff; }
+  #grupoLinea { color: #ffb8cc; }
+  #necesidadLinea { color: #ffe9a8; }
+  .historiaItem { padding: 10px 2px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .historiaItem b { color: #ffd94d; }
+  .historiaItem p { margin-top: 3px; }
+  .conceptoFila { display:flex; justify-content:space-between; gap:12px; padding:6px 2px;
+    border-bottom:1px solid rgba(255,255,255,.10); font-size:14.5px; }
+  .conceptoFila b { color:#8ef2ff; text-align:right; }
   #energias { margin-top: 6px; display: grid; gap: 3px; }
   .energia-fila { display: flex; align-items: center; gap: 6px; font-size: 11px; }
   .energia-fila .nombre { width: 38px; font-weight: 700; }
@@ -397,6 +406,9 @@
   <div>Interacción: <b id="interaccion">Explorando el planeta…</b></div>
   <div>Señales: <b id="señales">Ninguna</b></div>
   <div>Palabras compartidas: <span id="palabras">Ninguna</span></div>
+  <div id="momento">🌙 Bri · la luna de Zorvath</div>
+  <div id="grupoLinea">👥 Todas juntas en el Hogar de Luz</div>
+  <div id="necesidadLinea">🧠 Necesidad: conocerse y explorar</div>
   <div id="energias"></div>
 </div>
 
@@ -408,6 +420,7 @@
   <button id="btnCine" type="button">🎬 Cine</button>
   <button id="btnSonido" type="button" aria-label="Sonido" title="Sonido">🔊</button>
   <button id="btnReiniciar" type="button" aria-label="Reiniciar" title="Reiniciar">↺</button>
+  <button id="btnHistorias" type="button" aria-label="Historias y diccionario" title="Historias">📖</button>
   <button id="btnDueno" type="button" aria-label="Panel de dueño" title="Panel de dueño">👑</button>
 </div>
 
@@ -427,8 +440,9 @@
     <h1>ZORVATH</h1>
     <h2>El Planeta Púrpura</h2>
     <p>Dos criaturas, <b>Lira</b> y <b>Kael</b>, despiertan en un planeta púrpura de dos lunas.
-       Buscan el <span class="dorado">néctar dorado</span>, se encuentran por primera vez
-       y empiezan a inventar un idioma: <b>Zuu, Kri, Muu…</b></p>
+       Buscan el <span class="dorado">néctar dorado</span> (<b>Sso</b>), miran la luna
+       (<b>Bri</b>) y ya no solo se saludan: nombran lugares, sienten, se dividen en
+       grupos, cooperan y se cuentan historias. Nace la mitología de Zorvath 🪐</p>
     <div id="familia" aria-label="La familia de Zorvath">
       <span><i style="background:#ffb8cc;color:#ffb8cc"></i>Lira</span>
       <span><i style="background:#88ccff;color:#88ccff"></i>Kael</span>
@@ -436,10 +450,10 @@
       <span><i style="background:#bbffaa;color:#bbffaa"></i>Vex</span>
       <span><i style="background:#ffaaff;color:#ffaaff"></i>Zin</span>
     </div>
-    <p style="margin-top:10px">Piel suave, ojos enormes que miran y parpadean, antenas con su
-       lucecita, plantas turquesa y doradas que brillan, auroras y dos lunas.
-       Mira cómo viven, se comunican, aprenden palabras y nace su familia,
-       con escenas de cine en cada momento grande.</p>
+    <p style="margin-top:10px"><b>v2.0 · Nace la mitología:</b> conceptos de lugares, tiempo,
+       emociones y acciones; expediciones que vuelven contando lo descubierto; la Luna de
+       Cristal; una Semilla Estrella que solo crece si cooperan; y el botón 📖 con su
+       diccionario e historias.</p>
     <button id="btnJugar" type="button" disabled>CARGANDO…</button>
     <div id="estadoCarga">Preparando el planeta…</div>
     <p class="notaVivo">🌙 Zorvath sigue vivo aunque cierres: al volver te cuenta lo que pasó.</p>
@@ -447,7 +461,7 @@
       <button id="btnDuenoMenu" type="button">👑 Panel de dueño</button>
       <button id="btnIntroMenu" type="button">🎬 Intro HV</button>
     </div>
-    <div class="firma">© 2026 Héctor Valencia · Motor 3D: Three.js (MIT)</div>
+    <div class="firma">© 2026 Héctor Valencia · Zorvath v2.0 · Motor 3D: Three.js (MIT)</div>
   </div>
 </div>
 
@@ -460,6 +474,20 @@
     <p id="resumenSub" style="margin-top:6px"></p>
     <div id="resumenLista" style="margin-top:10px"></div>
     <button id="btnCerrarResumen" class="btnGrande" type="button">Seguir en Zorvath ▶</button>
+  </div>
+</div>
+
+<div id="veloHistorias" class="velo" hidden role="dialog" aria-modal="true" aria-labelledby="historiasTitulo">
+  <div class="hoja">
+    <div class="cabecera">
+      <h2 id="historiasTitulo">📖 La mitología de Zorvath</h2>
+      <button id="btnCerrarHistorias" class="btnCerrar" type="button" aria-label="Cerrar historias">✕</button>
+    </div>
+    <p style="margin-top:6px">Aquí vive lo que las criaturas han inventado: palabras, lugares con
+       nombre, grupos, la Semilla Estrella y las historias que se cuentan entre ellas.</p>
+    <div id="historiasContenido"></div>
+    <button id="btnSeguirHistorias" class="btnGrande" type="button">Seguir en Zorvath ▶</button>
+    <p class="firma" style="text-align:center">© 2026 Héctor Valencia · Zorvath v2.0</p>
   </div>
 </div>
 
@@ -489,6 +517,9 @@
         <button id="btnDuenoNacer" class="btnAccion" type="button">✨ Nacer una criatura</button>
         <button id="btnDuenoEncuentro" class="btnAccion" type="button">💬 Provocar encuentro</button>
         <button id="btnDuenoGuardar" class="btnAccion" type="button">💾 Guardar ahora</button>
+        <button id="btnDuenoExpedicion" class="btnAccion" type="button">👥 Mandar expedición</button>
+        <button id="btnDuenoLuna" class="btnAccion" type="button">🌙 Luna de Cristal</button>
+        <button id="btnDuenoHistorias" class="btnAccion" type="button">📖 Diccionario e historias</button>
         <button id="btnDuenoIntro" class="btnAccion" type="button">🎬 Ver intro HV</button>
         <button id="btnDuenoReiniciar" class="btnAccion peligro" type="button">↺ Reiniciar planeta</button>
       </div>
@@ -501,13 +532,13 @@
       </div>
       <div id="textoInvitacion" class="textoInvitacion"></div>
       <button id="btnCopiarInvitacion" class="btnAccion" type="button" style="width:100%;margin-top:8px">📋 Copiar invitación</button>
-      <p style="margin-top:8px">El enlace para entrar se comparte desde Muse. Cuando Zorvath tenga su página pública, aquí van sus enlaces finales.</p>
+      <p style="margin-top:8px">Zorvath v2.0 en vivo, socio. El APK se instala encima de la v1.0 y tu planeta guardado se conserva.</p>
 
-      <h3>🔗 Enlaces finales</h3>
-      <div class="filaDato"><span>Este espacio en Muse</span><b>Entra directo ✓</b></div>
-      <div class="filaDato"><span>Página pública</span><span class="porConfirmar">por confirmar</span></div>
-      <div class="filaDato"><span>Android / APK</span><span class="porConfirmar">por confirmar</span></div>
-      <div class="filaDato"><span>iPhone</span><span class="porConfirmar">por confirmar</span></div>
+      <h3>🔗 Enlaces finales v2.0</h3>
+      <div class="filaDato"><span>🌐 Jugar</span><b>elthorvalencia-collab.github.io/zorvath-el-planeta-purpura-app</b></div>
+      <div class="filaDato"><span>⬇️ Descarga</span><b>…/descarga.html</b></div>
+      <div class="filaDato"><span>🍎 iPhone</span><b>…/app/</b></div>
+      <div class="filaDato"><span>🤖 Android</span><b>APK v2.0 en GitHub Releases</b></div>
 
       <h3>🔑 Cambiar PIN</h3>
       <input id="inputPinNuevo" class="campoPin" type="password" inputmode="numeric"
@@ -615,6 +646,28 @@
   var mensajeCargaPlaneta = "";
   var marcaOculto = 0;
   var indiceCine = 0;
+  /* ===== v2.0 · Nace la mitología: conceptos, grupos, eventos,
+     historias y necesidades que fuerzan el lenguaje a crecer ===== */
+  var conceptosPorEnseñar = [];   /* acuñados por una, aún no compartidos */
+  var cronica = [];               /* historias de Zorvath */
+  var lugaresEstado = {};         /* id -> {descubierta, visitas, por} */
+  var expedicion = { activa: false, fase: "", zonaId: "", tiempo: 0,
+    exploradoras: [], guardianas: [], descubrimientos: [],
+    completadas: 0, proxima: 40 };
+  var cooperacion = { activa: false, tiempo: 0, proxima: 26, participantes: [] };
+  var semilla = { crecimiento: 8, cooperaciones: 0, florecio: false };
+  var evento = { lunaCristalDia: 0, lunaCristalActiva: false,
+    mensajesCielo: 0, mensajeDescifrado: false, proximoMensaje: 75,
+    lunasCristal: 0 };
+  var compuestos = {};            /* BriSso = néctar de luna… */
+  var cristalesTotales = 0;
+  var historiasContadas = 0;
+  var escasezNectar = false;
+  var necesidadActual = "conocerse y explorar";
+  var contadorEvolucion = 0;
+  var contadorHistoria = 30;
+  var migracionV2Hecha = false;
+  var zonasVisuales = [], semillaVisual = null;
 
   var DURACION_DIA = 30;        /* segundos por día a ×1 */
   var TIEMPO_NACIMIENTO = 20;   /* segundos entre nacimientos a ×1 */
@@ -655,10 +708,63 @@
       iris: 0xe05a8a, luz: 0xffc46b, patron: "puntos", antenas: 1,
       orejas: "redonda", escala: 0.92, ancho: 1.02 }
   ];
-  var bancoSeñales = ["Zuu", "Kri", "Muu", "Tsi", "Nra", "Vlu", "Bri", "Sso"];
+  var bancoSeñales = ["Zuu", "Kri", "Muu", "Tsi", "Nra", "Vlu", "Bri", "Sso",
+    "Aru", "Nilo", "Ono", "Vena", "Tilo", "Kalo", "Luma", "Hara", "Sira",
+    "Kora", "Jara", "Ima", "Elo", "Ula", "Numa", "Sela", "Tova", "Miri",
+    "Aya", "Eli", "Runa", "Ilo", "Kira", "Sima", "Nara", "Tala"];
+  /* Léxico que las criaturas van acuñando según lo que viven.
+     Bri = luna y Sso = néctar, como ya lo traía Héctor. */
+  var LEXICO = {
+    Bri:  { significado: "luna", categoria: "🕐 Tiempo" },
+    Sso:  { significado: "néctar", categoria: "🧠 Necesidades" },
+    Aru:  { significado: "día", categoria: "🕐 Tiempo" },
+    Nilo: { significado: "noche", categoria: "🕐 Tiempo" },
+    Ono:  { significado: "luna llena", categoria: "🕐 Tiempo" },
+    Vena: { significado: "luna creciente", categoria: "🕐 Tiempo" },
+    Tilo: { significado: "luna menguante", categoria: "🕐 Tiempo" },
+    Kalo: { significado: "Valle de Cristales", categoria: "📍 Lugares" },
+    Luma: { significado: "Lago Espejo", categoria: "📍 Lugares" },
+    Hara: { significado: "Hogar de Luz", categoria: "📍 Lugares" },
+    Sira: { significado: "Bosque Turquesa", categoria: "📍 Lugares" },
+    Kora: { significado: "Colina de las Dos Lunas", categoria: "📍 Lugares" },
+    Jara: { significado: "Jardín Dorado", categoria: "📍 Lugares" },
+    Ima:  { significado: "alegría", categoria: "💛 Emociones" },
+    Elo:  { significado: "curiosidad", categoria: "💛 Emociones" },
+    Ula:  { significado: "calma", categoria: "💛 Emociones" },
+    Numa: { significado: "cansancio", categoria: "💛 Emociones" },
+    Sela: { significado: "tristeza", categoria: "💛 Emociones" },
+    Tova: { significado: "ir", categoria: "🏃 Acciones" },
+    Miri: { significado: "buscar", categoria: "🏃 Acciones" },
+    Aya:  { significado: "cuidar", categoria: "🏃 Acciones" },
+    Eli:  { significado: "enseñar", categoria: "🏃 Acciones" },
+    Runa: { significado: "volver", categoria: "🏃 Acciones" },
+    Ilo:  { significado: "cooperar", categoria: "🏃 Acciones" },
+    Kira: { significado: "cristal de luz", categoria: "🌟 Eventos" },
+    Sima: { significado: "Semilla Estrella", categoria: "🌟 Eventos" },
+    Nara: { significado: "mensaje del cielo", categoria: "🌟 Eventos" },
+    Tala: { significado: "historia", categoria: "📖 Historias" }
+  };
+  var ZONAS = [
+    { id: "hogar", señal: "Hara", nombre: "Hogar de Luz", x: 0, z: 0,
+      radio: 8, color: 0xffd94d, icono: "🏠" },
+    { id: "cristales", señal: "Kalo", nombre: "Valle de Cristales",
+      x: -21, z: -16, radio: 7.5, color: 0x8ef2ff, icono: "💎" },
+    { id: "lago", señal: "Luma", nombre: "Lago Espejo", x: 19, z: -15,
+      radio: 7.5, color: 0x5ec8ff, icono: "🌊" },
+    { id: "bosque", señal: "Sira", nombre: "Bosque Turquesa", x: -19, z: 14,
+      radio: 7.5, color: 0x2ee6d6, icono: "🌿" },
+    { id: "colina", señal: "Kora", nombre: "Colina de las Dos Lunas",
+      x: 18, z: 17, radio: 7.5, color: 0xff9ad5, icono: "🌙" },
+    { id: "jardin", señal: "Jara", nombre: "Jardín Dorado", x: -4, z: 23,
+      radio: 7, color: 0xffb52e, icono: "🌼" }
+  ];
+  ZONAS.forEach(function (z) {
+    lugaresEstado[z.id] = { descubierta: z.id === "hogar", visitas: 0, por: "" };
+  });
 
   var ui = {};
   ["dia", "cantidad", "interaccion", "señales", "palabras", "energias",
+   "momento", "grupoLinea", "necesidadLinea",
    "btnPausa", "btnVelocidad", "btnCine", "btnSonido", "btnReiniciar",
    "escenaCapitulo", "escenaTitulo", "escenaSub", "btnSaltar"].forEach(function (id) {
     ui[id] = document.getElementById(id);
@@ -1017,6 +1123,7 @@
 
     crearCriatura(-5.5, 1);
     crearCriatura(5.5, 4);
+    crearZonasYsemilla();
 
     if (esSoftware) {
       luzSol.castShadow = false;
@@ -1024,6 +1131,7 @@
       calidadAjustada = true;
     }
     restaurarEstado();
+    inicializarEvolucion();
     actualizarDia(0);
     prepararCamara();
     prepararControles();
@@ -2111,6 +2219,11 @@
       etiqueta: etiqueta,
       globo: etiqueta.querySelector(".globo"),
       comioReciente: 0,
+      emocion: "curiosidad",
+      alegria: 40, curiosidad: 70, calma: 50, tristeza: 0,
+      grupo: "hogar", rol: "familia", cristales: 0,
+      cuidandoA: "", necesitaCuidado: false, enfriamientoZona: 0,
+      enfriamientoCristal: 0, historiasEscuchadas: 0,
       crecimiento: 1,
       creciendo: false,
       moviendose: false
@@ -2249,6 +2362,21 @@
     escenaEncuentroHecha = false;
     escenaComunicacionHecha = false;
     palabrasAprendidas = {};
+    conceptosPorEnseñar = []; cronica = []; compuestos = {};
+    expedicion = { activa: false, fase: "", zonaId: "", tiempo: 0,
+      exploradoras: [], guardianas: [], descubrimientos: [],
+      completadas: 0, proxima: 40 };
+    cooperacion = { activa: false, tiempo: 0, proxima: 26, participantes: [] };
+    semilla = { crecimiento: 8, cooperaciones: 0, florecio: false };
+    evento = { lunaCristalDia: 0, lunaCristalActiva: false,
+      mensajesCielo: 0, mensajeDescifrado: false, proximoMensaje: 75,
+      lunasCristal: 0 };
+    cristalesTotales = 0; historiasContadas = 0;
+    escasezNectar = false; necesidadActual = "conocerse y explorar";
+    migracionV2Hecha = false;
+    ZONAS.forEach(function (z) {
+      lugaresEstado[z.id] = { descubierta: z.id === "hogar", visitas: 0, por: "" };
+    });
     nectarComidoTotal = 0;
     ultimaSeñalTexto = "Ninguna";
     resumenPendiente = null;
@@ -2258,6 +2386,7 @@
     ui.palabras.textContent = "Ninguna";
     crearCriatura(-5.5, 1);
     crearCriatura(5.5, 4);
+    inicializarEvolucion();
     yaEmpezo = true;
     guardarEstado();
   });
@@ -2431,6 +2560,7 @@
   function buscarObjetivo(criatura) {
     var c = criatura.userData;
     c.cooldownBusqueda = 1.6;
+    if (manejarDestinoEspecial(criatura)) return;
     var hambre = c.energia < 38;
 
     var cercana = null, menor = Infinity;
@@ -2455,7 +2585,7 @@
       return;
     }
 
-    var radio = hambre ? 22 : c.radioDeteccion;
+    var radio = hambre ? (escasezNectar ? 46 : 22) : c.radioDeteccion;
     var mejor = null, mejorPuntos = -Infinity;
     plantas.forEach(function (planta) {
       var p = planta.userData;
@@ -2520,6 +2650,9 @@
       c.comioReciente = 12;
       nectarComidoTotal++;
       ui.interaccion.textContent = c.nombre + " probó el néctar dorado";
+      c.alegria = Math.min(100, c.alegria + 26);
+      c.tristeza = Math.max(0, c.tristeza - 18);
+      if (progresoDia > 0.62) revisarCompuestos(criatura);
       sonidoComer();
       estallar(criatura.position, 0xffd94d, 14, 1.1);
       if (c.objetivo.userData.energia <= 0) {
@@ -2687,23 +2820,64 @@
   }
 
   function hablar(c1, c2) {
-    var s1 = señalAleatoria(), s2 = señalAleatoria();
-    [[c1, s1], [c2, s2]].forEach(function (par) {
-      var criatura = par[0], señal = par[1];
-      criatura.userData.memoriaSeñales.push(señal);
-      criatura.userData.señalActual = señal;
+    /* Primero se enseñan lo que una acuñó y la otra no sabe:
+       así una palabra nueva se vuelve de todas. */
+    var enseñada = enseñarPendiente(c1, c2);
+
+    /* Acuñan conceptos según lo que están viviendo */
+    [c1, c2].forEach(function (criatura) {
+      var c = criatura.userData;
+      var zona = zonaEn(criatura.position);
+      if (zona && zona.id !== "hogar") acuñarConcepto(criatura, zona.señal,
+        "llegó a un lugar nuevo y necesitaba nombrarlo");
+      if (progresoDia > 0.62) {
+        acuñarConcepto(criatura, "Bri", "miró la luna en la noche");
+        acuñarConcepto(criatura, "Nilo", "distinguió la noche del día");
+        var fase = faseLunar();
+        if (fase.señal) acuñarConcepto(criatura, fase.señal,
+          "notó que Bri cambia de forma: " + fase.nombre);
+      } else {
+        acuñarConcepto(criatura, "Aru", "distinguió el día de la noche");
+      }
+      var señalEmocion = { "alegría": "Ima", "curiosidad": "Elo",
+        "calma": "Ula", "cansancio": "Numa", "tristeza": "Sela" }[c.emocion];
+      if (señalEmocion) acuñarConcepto(criatura, señalEmocion,
+        "sintió " + c.emocion + " y quiso decirlo");
+      if (c.rol === "exploradora" && expedicion.fase === "volver")
+        acuñarConcepto(criatura, "Runa", "volvía a casa contando lo visto");
+      else if (c.rol === "exploradora")
+        acuñarConcepto(criatura, "Tova", "salió de expedición a un lugar nuevo");
+      else if (c.cuidandoA || c.rol === "guardiana")
+        acuñarConcepto(criatura, "Aya", "se quedó cuidando el hogar y a su familia");
+      if (c.energia < 38 || escasezNectar)
+        acuñarConcepto(criatura, "Miri", "tuvo que buscar néctar más lejos");
+      if (c.cristales > 0)
+        acuñarConcepto(criatura, "Kira", "traía un cristal de luz entre las manitas");
+      if (cooperacion.activa && cooperacion.participantes.indexOf(c.nombre) >= 0)
+        acuñarConcepto(criatura, "Ilo", "solo juntas podían hacer crecer la semilla");
+    });
+    if (enseñada) {
+      acuñarConcepto(c1, "Eli", "enseñó una palabra nueva a su amiga");
+    }
+
+    var f1 = frasePara(c1, c2), f2 = frasePara(c2, c1);
+    [[c1, f1], [c2, f2]].forEach(function (par) {
+      var criatura = par[0], frase = par[1];
+      criatura.userData.memoriaSeñales.push(frase.zorvath);
+      criatura.userData.señalActual = frase.zorvath;
       criatura.userData.estaComunicando = true;
-      criatura.userData.tiempoHablando = 2.4;
-      criatura.userData.globo.textContent = "♪ " + señal + " ♪";
+      criatura.userData.tiempoHablando = 2.6;
+      criatura.userData.globo.textContent = "♪ " + frase.zorvath + " ♪";
       criatura.userData.etiqueta.classList.add("hablando");
       estallar(criatura.position, 0x8ef2ff, 12, 1.0);
     });
-    ui.interaccion.textContent = "¡Comunicándose!";
+    if (!enseñada) ui.interaccion.textContent = "¡Comunicándose!";
     ui.señales.textContent =
-      c1.userData.nombre + ": " + s1 + "  |  " + c2.userData.nombre + ": " + s2;
+      c1.userData.nombre + ": " + f1.zorvath + " (" + f1.traduccion + ")  |  " +
+      c2.userData.nombre + ": " + f2.zorvath + " (" + f2.traduccion + ")";
     ultimaSeñalTexto = ui.señales.textContent;
-    piar(520 + bancoSeñales.indexOf(s1) * 55);
-    setTimeout(function () { piar(520 + bancoSeñales.indexOf(s2) * 55); }, 300);
+    piar(520 + (f1.zorvath.length % 8) * 55);
+    setTimeout(function () { piar(520 + (f2.zorvath.length % 8) * 55); }, 300);
 
     if (!escenaComunicacionHecha) {
       escenaComunicacionHecha = true;
@@ -2712,7 +2886,7 @@
         pareja: [a, b],
         capitulo: "ESCENA II · EL PRIMER IDIOMA",
         titulo: "LA PRIMERA COMUNICACIÓN",
-        sub: "Nace el idioma de Zorvath: " + s1 + "… " + s2 + "…",
+        sub: "Nace el idioma de Zorvath: " + f1.zorvath + "… " + f2.zorvath + "…",
         duracion: 6.5, radio: 12, altura: 5.8,
         color: 0x8ef2ff,
         angulo: Math.atan2(b.position.x - a.position.x,
@@ -2723,22 +2897,30 @@
       });
     }
 
-    /* Aprenden palabras según el contexto, como en tu idea original */
+    /* Las tres primeras palabras de tu idea original */
     var hayNectar =
       c1.userData.comioReciente > 0 || c2.userData.comioReciente > 0 ||
       (c1.userData.objetivo && c1.userData.objetivo.userData.tipo === "nectar") ||
       (c2.userData.objetivo && c2.userData.objetivo.userData.tipo === "nectar");
-    var esNoche = progresoDia > 0.62;
-
-    if (hayNectar && !palabrasAprendidas[s1]) aprender(c1, c2, s1, "néctar");
-    else if (esNoche && !palabrasAprendidas[s2]) aprender(c1, c2, s2, "luna");
-    else if (encuentrosTotales >= 2 && !palabrasAprendidas[s1]) aprender(c1, c2, s1, "amigo");
-
+    if (hayNectar && !palabrasAprendidas.Sso) aprender(c1, c2, "Sso", "néctar");
+    else if (progresoDia > 0.62 && !palabrasAprendidas.Bri)
+      aprender(c1, c2, "Bri", "luna");
+    else if (encuentrosTotales >= 2 && !señalPorSignificado("amigo")) {
+      var libreAmigo = ["Zuu", "Kri", "Muu", "Tsi"].filter(function (x) {
+        return !palabrasAprendidas[x];
+      })[0];
+      if (libreAmigo) aprender(c1, c2, libreAmigo, "amigo");
+    }
+    revisarCompuestos(c1);
     actualizarPalabrasUI();
+    actualizarEvolucionUI();
   }
 
   function aprender(c1, c2, señal, significado) {
     palabrasAprendidas[señal] = significado;
+    conceptosPorEnseñar = conceptosPorEnseñar.filter(function (x) {
+      return x.señal !== señal;
+    });
     c1.userData.conocimiento[señal] = significado;
     c2.userData.conocimiento[señal] = significado;
     ui.interaccion.textContent = "¡Nueva palabra! " + señal + " significa " + significado;
@@ -2746,6 +2928,1009 @@
       setTimeout(function () { piar(f); }, i * 120);
     });
   }
+
+  /* ================= v2.0 · Nace la mitología =================
+     1) Conceptos nuevos: lugares, tiempo (fases de Bri), emociones
+        y acciones. Una criatura acuña la palabra viviéndola y luego
+        se la enseña a otra: así se vuelve de todas.
+     2) Grupos: exploradoras que salen y guardianas del hogar; al
+        reencontrarse tienen que explicar lo descubierto.
+     3) Eventos: Luna de Cristal, Semilla Estrella que solo crece
+        cooperando, cristales de luz y mensajes del cielo.
+     4) Historias: crónica, palabras compuestas (Bri+Sso) y cuentos
+        a las recién nacidas. Así nace la mitología de Zorvath.
+     5) Necesidades: escasez de néctar, cansancio y tristeza que se
+        resuelven buscando lejos y cuidándose entre ellas. */
+
+  function registrarCronica(titulo, texto) {
+    cronica.push({ dia: dia, titulo: titulo, texto: texto });
+    if (cronica.length > 80) cronica = cronica.slice(-80);
+  }
+  function faseLunar() {
+    var fases = [
+      { nombre: "luna nueva", señal: "", icono: "🌑" },
+      { nombre: "luna creciente", señal: "Vena", icono: "🌒" },
+      { nombre: "media luna", señal: "Vena", icono: "🌓" },
+      { nombre: "luna gibosa", señal: "Ono", icono: "🌔" },
+      { nombre: "luna llena", señal: "Ono", icono: "🌕" },
+      { nombre: "luna gibosa menguante", señal: "Tilo", icono: "🌖" },
+      { nombre: "media luna menguante", señal: "Tilo", icono: "🌗" },
+      { nombre: "luna menguante", señal: "Tilo", icono: "🌘" }
+    ];
+    return fases[((dia - 1) % 8 + 8) % 8];
+  }
+  function momentoDia() {
+    if (progresoDia < 0.14) return "amanecer";
+    if (progresoDia < 0.52) return "día";
+    if (progresoDia < 0.62) return "atardecer";
+    return "noche";
+  }
+  function señalPorSignificado(significado) {
+    var encontrada = "";
+    Object.keys(palabrasAprendidas).forEach(function (s) {
+      if (palabrasAprendidas[s] === significado) encontrada = s;
+    });
+    return encontrada;
+  }
+  function conoce(criatura, señal) {
+    return !!(palabrasAprendidas[señal] ||
+      (criatura && criatura.userData.conocimiento[señal]));
+  }
+  function acuñarConcepto(criatura, señal, motivo) {
+    if (!LEXICO[señal] || palabrasAprendidas[señal]) return false;
+    var c = criatura.userData;
+    if (c.conocimiento[señal]) return false;
+    var pendiente = null;
+    conceptosPorEnseñar.forEach(function (x) {
+      if (x.señal === señal) pendiente = x;
+    });
+    /* Si otra ya la acuñó, esta todavía no la sabe: tienen que
+       encontrarse y enseñársela. Así el lenguaje se contagia. */
+    if (pendiente) return false;
+    c.conocimiento[señal] = LEXICO[señal].significado;
+    if (!pendiente) {
+      conceptosPorEnseñar.push({ señal: señal,
+        significado: LEXICO[señal].significado,
+        categoria: LEXICO[señal].categoria,
+        autor: c.nombre, motivo: motivo });
+      registrarCronica("🗣 " + c.nombre + " inventó «" + señal + "»",
+        c.nombre + " " + motivo + ". «" + señal + "» significa " +
+        LEXICO[señal].significado + ". Todavía tiene que enseñársela a las demás.");
+      ui.interaccion.textContent = "🗣 " + c.nombre + " inventó «" + señal +
+        "» = " + LEXICO[señal].significado;
+      piar(880); setTimeout(function () { piar(1175); }, 130);
+      if (expedicion.activa && c.rol === "exploradora" &&
+          expedicion.descubrimientos.indexOf(señal) < 0) {
+        expedicion.descubrimientos.push(señal);
+      }
+    }
+    actualizarPalabrasUI();
+    return true;
+  }
+  function enseñarPendiente(c1, c2) {
+    for (var i = 0; i < conceptosPorEnseñar.length; i++) {
+      var p = conceptosPorEnseñar[i];
+      var sabe1 = !!c1.userData.conocimiento[p.señal];
+      var sabe2 = !!c2.userData.conocimiento[p.señal];
+      if (sabe1 === sabe2) continue;
+      var maestra = sabe1 ? c1 : c2;
+      var alumna = sabe1 ? c2 : c1;
+      palabrasAprendidas[p.señal] = p.significado;
+      c1.userData.conocimiento[p.señal] = p.significado;
+      c2.userData.conocimiento[p.señal] = p.significado;
+      conceptosPorEnseñar.splice(i, 1);
+      registrarCronica("📖 «" + p.señal + "» ya es de todas",
+        maestra.userData.nombre + " le enseñó a " + alumna.userData.nombre +
+        " que «" + p.señal + "» significa " + p.significado +
+        ". La palabra nació porque " + p.autor + " " + p.motivo + ".");
+      ui.interaccion.textContent = "📖 " + maestra.userData.nombre + " enseñó «" +
+        p.señal + "» = " + p.significado + " a " + alumna.userData.nombre;
+      [784, 988, 1175].forEach(function (f, k) {
+        setTimeout(function () { piar(f); }, k * 120);
+      });
+      revisarCompuestos(maestra);
+      actualizarPalabrasUI();
+      return true;
+    }
+    return false;
+  }
+  function revisarCompuestos(criatura) {
+    var recetas = [
+      ["Bri", "Sso", "BriSso", "néctar de luna"],
+      ["Kira", "Sso", "KiraSso", "néctar de cristal"],
+      ["Bri", "Kira", "BriKira", "luna de cristal"],
+      ["Aya", "Ima", "AyaIma", "cuidado alegre"],
+      ["Bri", "Tala", "BriTala", "historia de la luna"],
+      ["Sima", "Tala", "SimaTala", "historia de la Semilla Estrella"]
+    ];
+    recetas.forEach(function (r) {
+      if (compuestos[r[2]]) return;
+      if (!palabrasAprendidas[r[0]] || !palabrasAprendidas[r[1]]) return;
+      compuestos[r[2]] = r[3];
+      var quien = criatura ? criatura.userData.nombre : "La familia";
+      registrarCronica("✨ Palabra compuesta: «" + r[2] + "»",
+        quien + " juntó «" + r[0] + "» + «" + r[1] + "» y nació «" + r[2] +
+        "»: " + r[3] + ". Así empieza la mitología de Zorvath.");
+      ui.interaccion.textContent = "✨ ¡Palabra compuesta! " + r[0] + " + " +
+        r[1] + " = " + r[2] + " (" + r[3] + ")";
+      sonidoEpico();
+    });
+  }
+  function frasePara(criatura, otra) {
+    var c = criatura.userData;
+    var partes = [], traduccion = [];
+    function agregar(señal, texto) {
+      if (señal && conoce(criatura, señal) && partes.indexOf(señal) < 0) {
+        partes.push(señal); traduccion.push(texto);
+      }
+    }
+    if (c.cuidandoA) agregar("Aya", "cuidar");
+    else if (c.rol === "exploradora" && expedicion.fase === "volver")
+      agregar("Runa", "volver");
+    else if (c.rol === "exploradora") agregar("Tova", "ir");
+    else if (c.energia < 38 || escasezNectar) agregar("Miri", "buscar");
+    else if (cooperacion.activa &&
+             cooperacion.participantes.indexOf(c.nombre) >= 0)
+      agregar("Ilo", "cooperar");
+
+    if (progresoDia > 0.62 && compuestos.BriSso && c.comioReciente > 0) {
+      partes.push("BriSso"); traduccion.push("néctar de luna");
+    } else if (c.energia < 55 || escasezNectar) agregar("Sso", "néctar");
+    else if (c.cristales > 0) agregar("Kira", "cristal de luz");
+
+    var zona = zonaEn(criatura.position);
+    if (zona && zona.id !== "hogar") agregar(zona.señal, zona.nombre);
+    else if (expedicion.activa && c.rol === "exploradora") {
+      var destino = zonaPorId(expedicion.zonaId);
+      if (destino) agregar(destino.señal, destino.nombre);
+    }
+    var señalEmocion = { "alegría": "Ima", "curiosidad": "Elo",
+      "calma": "Ula", "cansancio": "Numa", "tristeza": "Sela" }[c.emocion];
+    if (partes.length < 3) agregar(señalEmocion, c.emocion);
+    if (!partes.length) {
+      var amigo = señalPorSignificado("amigo");
+      if (amigo) { partes.push(amigo); traduccion.push("amigo"); }
+      else {
+        var s = señalAleatoria();
+        partes.push(s); traduccion.push("señal sin significado todavía");
+      }
+    }
+    return { zorvath: partes.slice(0, 3).join(" "),
+             traduccion: traduccion.slice(0, 3).join(" · ") };
+  }
+  function zonaPorId(id) {
+    var encontrada = null;
+    ZONAS.forEach(function (z) { if (z.id === id) encontrada = z; });
+    return encontrada;
+  }
+  function zonaEn(pos) {
+    var mejor = null, menor = Infinity;
+    ZONAS.forEach(function (z) {
+      var d = Math.hypot(pos.x - z.x, pos.z - z.z);
+      if (d < z.radio && d < menor) { menor = d; mejor = z; }
+    });
+    return mejor;
+  }
+
+  /* Lugares con nombre y la Semilla Estrella, visibles en 3D */
+  function crearZonasYsemilla() {
+    ZONAS.forEach(function (z) {
+      var grupo = new THREE.Group();
+      var y = alturaTerreno(z.x, z.z);
+      grupo.position.set(z.x, y, z.z);
+      var anillo = new THREE.Mesh(
+        new THREE.TorusGeometry(z.radio * 0.62, 0.09, 8, 48),
+        new THREE.MeshBasicMaterial({ color: z.color, transparent: true,
+          opacity: 0.4 }));
+      anillo.rotation.x = Math.PI / 2;
+      anillo.position.y = 0.18;
+      grupo.add(anillo);
+      var orbe = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 12),
+        new THREE.MeshBasicMaterial({ color: z.color, transparent: true,
+          opacity: 0.9 }));
+      orbe.position.y = 3.4;
+      grupo.add(orbe);
+      if (z.id === "cristales") {
+        for (var i = 0; i < 9; i++) {
+          var ang = i / 9 * Math.PI * 2;
+          var cristal = new THREE.Mesh(
+            new THREE.ConeGeometry(0.55, 2.6 + (i % 3), 6),
+            new THREE.MeshStandardMaterial({ color: 0x9feaff,
+              emissive: 0x2e7fb8, emissiveIntensity: 0.85,
+              roughness: 0.2, transparent: true, opacity: 0.92 }));
+          cristal.position.set(Math.cos(ang) * 3.4, 1.2, Math.sin(ang) * 3.4);
+          cristal.rotation.z = Math.cos(ang) * 0.35;
+          cristal.rotation.x = -Math.sin(ang) * 0.35;
+          grupo.add(cristal);
+        }
+      }
+      scene.add(grupo);
+      zonasVisuales.push({ zona: z, grupo: grupo, anillo: anillo, orbe: orbe });
+    });
+
+    var sg = new THREE.Group();
+    sg.position.set(3.6, alturaTerreno(3.6, -3.6), -3.6);
+    var base = new THREE.Mesh(new THREE.SphereGeometry(0.85, 18, 14),
+      new THREE.MeshStandardMaterial({ color: 0xffe9a8,
+        emissive: 0xffb52e, emissiveIntensity: 0.9, roughness: 0.35 }));
+    base.position.y = 0.7;
+    base.scale.y = 1.25;
+    sg.add(base);
+    var tallo = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, 2.4, 8),
+      new THREE.MeshStandardMaterial({ color: 0x2ee6a8,
+        emissive: 0x159a6c, emissiveIntensity: 0.55 }));
+    tallo.position.y = 2.2;
+    sg.add(tallo);
+    var hojas = [];
+    for (var h = 0; h < 6; h++) {
+      var hoja = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10),
+        new THREE.MeshStandardMaterial({ color: h % 2 ? 0xff9ad5 : 0x8ef2ff,
+          emissive: h % 2 ? 0xb84d8a : 0x2e7fb8, emissiveIntensity: 0.7 }));
+      var ah = h / 6 * Math.PI * 2;
+      hoja.position.set(Math.cos(ah) * 0.85, 3.35, Math.sin(ah) * 0.85);
+      hoja.scale.set(1, 0.45, 0.6);
+      sg.add(hoja);
+      hojas.push(hoja);
+    }
+    var halo = new THREE.Mesh(new THREE.SphereGeometry(2.1, 18, 14),
+      new THREE.MeshBasicMaterial({ color: 0xffd94d, transparent: true,
+        opacity: 0.14, depthWrite: false }));
+    halo.position.y = 2;
+    sg.add(halo);
+    scene.add(sg);
+    semillaVisual = { grupo: sg, base: base, tallo: tallo, hojas: hojas,
+      halo: halo };
+    actualizarSemillaVisual();
+  }
+  function actualizarSemillaVisual() {
+    if (!semillaVisual) return;
+    var avance = Math.max(0, Math.min(1, semilla.crecimiento / 100));
+    var escala = 0.45 + avance * 1.15;
+    semillaVisual.grupo.scale.setScalar(escala);
+    semillaVisual.tallo.visible = semilla.crecimiento > 18;
+    semillaVisual.hojas.forEach(function (hoja, i) {
+      hoja.visible = semilla.crecimiento > 42 + i * 7;
+    });
+    semillaVisual.halo.material.opacity = 0.1 + avance * 0.16;
+  }
+
+  /* Bri = luna y Sso = néctar quedan fijos, como lo pidió Héctor.
+     Si en el guardado viejo significaban otra cosa, ese significado
+     se pasa a una señal libre: no se pierde ninguna palabra. */
+  function asegurarBriSso() {
+    [["Bri", "luna"], ["Sso", "néctar"]].forEach(function (par) {
+      var señal = par[0], significado = par[1];
+      var anterior = palabrasAprendidas[señal];
+      if (anterior && anterior !== significado) {
+        var libre = bancoSeñales.filter(function (x) {
+          return !palabrasAprendidas[x] && !LEXICO[x];
+        })[0];
+        if (libre) {
+          palabrasAprendidas[libre] = anterior;
+          criaturas.forEach(function (c) {
+            if (c.userData.conocimiento[señal] === anterior) {
+              c.userData.conocimiento[libre] = anterior;
+            }
+          });
+        }
+      }
+      var otra = señalPorSignificado(significado);
+      if (otra && otra !== señal) delete palabrasAprendidas[otra];
+      palabrasAprendidas[señal] = significado;
+      conceptosPorEnseñar = conceptosPorEnseñar.filter(function (x) {
+        return x.señal !== señal;
+      });
+      criaturas.forEach(function (c) {
+        c.userData.conocimiento[señal] = significado;
+      });
+    });
+  }
+  function inicializarEvolucion() {
+    asegurarBriSso();
+    revisarCompuestos(criaturas[0]);
+    if (!migracionV2Hecha) {
+      migracionV2Hecha = true;
+      registrarCronica("🌌 v2.0 · Nace la mitología",
+        "Las criaturas ya no solo dicen amigo y néctar: van a nombrar " +
+        "lugares, distinguir las fases de Bri, decir lo que sienten, " +
+        "dividirse en grupos, cooperar con la Semilla Estrella y " +
+        "contarse historias. Bri = luna, Sso = néctar, BriSso = néctar de luna.");
+    }
+    actualizarSemillaVisual();
+    actualizarPalabrasUI();
+    actualizarEvolucionUI();
+  }
+  function actualizarEvolucionUI() {
+    if (!ui.momento) return;
+    var fase = faseLunar();
+    ui.momento.textContent = fase.icono + " Bri · " + fase.nombre + " · " +
+      momentoDia() + (evento.lunaCristalActiva ? " · ✨ ¡Luna de Cristal!" : "");
+    if (expedicion.activa) {
+      var zona = zonaPorId(expedicion.zonaId);
+      ui.grupoLinea.textContent = "👥 Exploradoras: " +
+        expedicion.exploradoras.join(" y ") + " (" + expedicion.fase +
+        (zona ? " · " + zona.nombre : "") + ") · Guardianas: " +
+        expedicion.guardianas.join(", ");
+    } else if (cooperacion.activa) {
+      ui.grupoLinea.textContent = "🌱 " + cooperacion.participantes.join(" y ") +
+        " cooperan con la Semilla Estrella (" +
+        Math.round(semilla.crecimiento) + "%)";
+    } else {
+      ui.grupoLinea.textContent = "👥 Todas juntas · Semilla Estrella " +
+        Math.round(semilla.crecimiento) + "%" +
+        (semilla.florecio ? " 🌸 floreció" : "");
+    }
+    ui.necesidadLinea.textContent = "🧠 Necesidad: " + necesidadActual;
+  }
+
+  /* Grupos y caminos */
+  function iniciarExpedicion(forzada) {
+    if (expedicion.activa) return false;
+    if (criaturas.length < 4 && !forzada) return false;
+    if (criaturas.length < 3) return false;
+    var ordenadas = criaturas.slice().sort(function (a, b) {
+      return b.userData.energia - a.userData.energia;
+    });
+    var exploradoras = ordenadas.slice(0, 2);
+    var guardianas = ordenadas.slice(2);
+    var candidatas = ZONAS.filter(function (z) { return z.id !== "hogar"; });
+    candidatas.sort(function (a, b) {
+      var da = lugaresEstado[a.id].descubierta ? 1 : 0;
+      var db = lugaresEstado[b.id].descubierta ? 1 : 0;
+      return da - db || lugaresEstado[a.id].visitas - lugaresEstado[b.id].visitas;
+    });
+    var zona = candidatas[0];
+    expedicion.activa = true;
+    expedicion.fase = "salir";
+    expedicion.zonaId = zona.id;
+    expedicion.tiempo = 0;
+    expedicion.exploradoras = exploradoras.map(function (c) {
+      return c.userData.nombre;
+    });
+    expedicion.guardianas = guardianas.map(function (c) {
+      return c.userData.nombre;
+    });
+    expedicion.descubrimientos = [];
+    criaturas.forEach(function (c) {
+      var esExploradora = expedicion.exploradoras.indexOf(c.userData.nombre) >= 0;
+      c.userData.rol = esExploradora ? "exploradora" : "guardiana";
+      c.userData.grupo = esExploradora ? "exploradoras" : "guardianas";
+      c.userData.objetivo = null;
+      c.userData.cooldownBusqueda = 0.1;
+      if (esExploradora) {
+        acuñarConcepto(c, "Tova", "salió de expedición hacia " + zona.nombre);
+        acuñarConcepto(c, "Miri", "salió a buscar lo que el hogar necesitaba");
+      } else {
+        acuñarConcepto(c, "Aya", "se quedó cuidando el Hogar de Luz");
+      }
+    });
+    registrarCronica("👥 Salió una expedición",
+      expedicion.exploradoras.join(" y ") + " salieron hacia " + zona.nombre +
+      ". " + expedicion.guardianas.join(", ") +
+      " se quedaron cuidando el Hogar de Luz y la Semilla Estrella.");
+    ui.interaccion.textContent = "👥 Expedición a " + zona.nombre + ": " +
+      expedicion.exploradoras.join(" y ");
+    sonidoEpico();
+    actualizarEvolucionUI();
+    guardarEstado();
+    return true;
+  }
+  function terminarExpedicion() {
+    var zona = zonaPorId(expedicion.zonaId);
+    var exploradoras = criaturas.filter(function (c) {
+      return expedicion.exploradoras.indexOf(c.userData.nombre) >= 0;
+    });
+    var guardianas = criaturas.filter(function (c) {
+      return expedicion.guardianas.indexOf(c.userData.nombre) >= 0;
+    });
+    /* El reencuentro obliga a explicar lo descubierto */
+    var enseñadas = 0;
+    exploradoras.forEach(function (ex) {
+      guardianas.forEach(function (gu) {
+        while (enseñarPendiente(ex, gu)) enseñadas++;
+      });
+    });
+    if (exploradoras[0] && guardianas[0]) {
+      contarHistoria(exploradoras[0], guardianas[0],
+        "lo que vieron en " + (zona ? zona.nombre : "el camino"));
+    }
+    expedicion.completadas++;
+    registrarCronica("🏠 El reencuentro",
+      expedicion.exploradoras.join(" y ") + " volvieron de " +
+      (zona ? zona.nombre : "la expedición") + " y tuvieron que explicar " +
+      "lo descubierto: enseñaron " + enseñadas +
+      (enseñadas === 1 ? " palabra nueva" : " palabras nuevas") +
+      " a las guardianas.");
+    ui.interaccion.textContent = "🏠 ¡Volvieron! Cuentan lo que descubrieron en " +
+      (zona ? zona.nombre : "Zorvath");
+    if (exploradoras[0] && guardianas[0]) {
+      var a = exploradoras[0], b = guardianas[0];
+      iniciarEscena({
+        pareja: [a, b],
+        capitulo: "ESCENA · EL REENCUENTRO",
+        titulo: "CUENTAN LO DESCUBIERTO",
+        sub: expedicion.exploradoras.join(" y ") + " explican " +
+             (zona ? zona.nombre : "su viaje") + " con palabras nuevas",
+        duracion: 6.5, radio: 13, altura: 6, color: 0xffd94d,
+        angulo: Math.atan2(b.position.x - a.position.x,
+                           b.position.z - a.position.z) + Math.PI / 2,
+        foco: function () {
+          return a.position.clone().add(b.position).multiplyScalar(0.5);
+        }
+      });
+    }
+    criaturas.forEach(function (c) {
+      c.userData.rol = "familia";
+      c.userData.grupo = "hogar";
+      c.userData.cooldownBusqueda = 0.2;
+    });
+    expedicion.activa = false;
+    expedicion.fase = "";
+    expedicion.tiempo = 0;
+    expedicion.proxima = 55;
+    actualizarEvolucionUI();
+    guardarEstado();
+  }
+  function manejarDestinoEspecial(criatura) {
+    var c = criatura.userData;
+    /* Cuidar a una amiga cansada o triste */
+    if (c.cuidandoA) {
+      var cuidada = null;
+      criaturas.forEach(function (otra) {
+        if (otra.userData.nombre === c.cuidandoA) cuidada = otra;
+      });
+      if (cuidada && cuidada.userData.necesitaCuidado) {
+        c.objetivo = null;
+        c.distanciaParada = 3.1;
+        c.destino.copy(cuidada.position);
+        return true;
+      }
+      c.cuidandoA = "";
+    }
+    /* Cooperar con la Semilla Estrella: hacen falta dos */
+    if (cooperacion.activa &&
+        cooperacion.participantes.indexOf(c.nombre) >= 0) {
+      var indice = cooperacion.participantes.indexOf(c.nombre);
+      c.objetivo = null;
+      c.distanciaParada = 1.2;
+      c.destino.set(3.6 + (indice === 0 ? -2.6 : 2.6), 0,
+                    -3.6 + (indice === 0 ? 1.4 : -1.4));
+      return true;
+    }
+    if (expedicion.activa && c.rol === "exploradora") {
+      var zona = zonaPorId(expedicion.zonaId);
+      if (!zona) return false;
+      var idx = expedicion.exploradoras.indexOf(c.nombre);
+      c.objetivo = null;
+      if (expedicion.fase === "volver") {
+        c.distanciaParada = 2.4;
+        c.destino.set(idx === 0 ? -2.5 : 2.5, 0, idx === 0 ? 1.5 : -1.5);
+      } else {
+        c.distanciaParada = 1.6;
+        c.destino.set(zona.x + (idx === 0 ? -2.2 : 2.2), 0,
+                      zona.z + (idx === 0 ? 1.6 : -1.6));
+      }
+      return true;
+    }
+    if (expedicion.activa && c.rol === "guardiana") {
+      var gi = expedicion.guardianas.indexOf(c.nombre);
+      var angulo = gi / Math.max(1, expedicion.guardianas.length) * Math.PI * 2;
+      c.objetivo = null;
+      c.distanciaParada = 1.4;
+      /* Una guardiana vigila la semilla; las demás, el hogar */
+      if (gi === 0) c.destino.set(6.4, 0, -1.8);
+      else c.destino.set(Math.cos(angulo) * 5, 0, Math.sin(angulo) * 5);
+      return true;
+    }
+    return false;
+  }
+
+  /* Historias y mitología */
+  function contarHistoria(narradora, oyente, tema) {
+    if (!narradora || !oyente || narradora === oyente) return;
+    historiasContadas++;
+    oyente.userData.historiasEscuchadas++;
+    acuñarConcepto(narradora, "Tala", "contó " + tema);
+    acuñarConcepto(narradora, "Eli", "enseñó contando una historia");
+    /* La oyente aprende palabras de la historia */
+    var aprendidas = 0;
+    Object.keys(palabrasAprendidas).forEach(function (s) {
+      if (aprendidas >= 2) return;
+      if (!oyente.userData.conocimiento[s]) {
+        oyente.userData.conocimiento[s] = palabrasAprendidas[s];
+        aprendidas++;
+      }
+    });
+    var frase = frasePara(narradora, oyente);
+    registrarCronica("📖 " + narradora.userData.nombre + " contó una historia",
+      narradora.userData.nombre + " le contó a " + oyente.userData.nombre +
+      " " + tema + ": «" + frase.zorvath + "» (" + frase.traduccion + ")." +
+      (aprendidas ? " " + oyente.userData.nombre + " aprendió " +
+        aprendidas + (aprendidas === 1 ? " palabra" : " palabras") +
+        " escuchándola." : ""));
+    ui.interaccion.textContent = "📖 " + narradora.userData.nombre +
+      " le cuenta una historia a " + oyente.userData.nombre;
+    revisarCompuestos(narradora);
+    actualizarEvolucionUI();
+  }
+
+  /* Evento que cambia todo: Luna de Cristal */
+  function activarLunaCristal(forzada) {
+    if (evento.lunaCristalActiva) return false;
+    if (!forzada && evento.lunaCristalDia === dia) return false;
+    evento.lunaCristalDia = dia;
+    evento.lunaCristalActiva = true;
+    evento.lunasCristal++;
+    plantas.forEach(function (planta) {
+      if (planta.userData.esDorada) {
+        planta.userData.tipo = "nectar";
+        planta.userData.energia = 30;
+        pintarPlanta(planta);
+      }
+    });
+    criaturas.forEach(function (c) {
+      c.userData.curiosidad = Math.min(100, c.userData.curiosidad + 30);
+      c.userData.alegria = Math.min(100, c.userData.alegria + 18);
+      acuñarConcepto(c, "Kira", "vio brillar la luna como un cristal");
+    });
+    registrarCronica("🌙✨ La Luna de Cristal",
+      "Esa noche Bri brilló diferente, como un cristal gigante. El néctar " +
+      "dorado volvió a todas las plantas y las criaturas inventaron " +
+      "«Kira» para el cristal de luz. Bri + Kira = BriKira.");
+    ui.interaccion.textContent = "🌙✨ ¡La Luna de Cristal! Bri brilla diferente";
+    if (jugando && criaturas.length >= 2) {
+      var a = criaturas[0], b = criaturas[1];
+      iniciarEscena({
+        pareja: [a, b],
+        capitulo: "EVENTO · LA LUNA DE CRISTAL",
+        titulo: "BRI BRILLA DIFERENTE",
+        sub: "Una luna especial cambia Zorvath: vuelve el néctar dorado",
+        duracion: 7, radio: 16, altura: 8, color: 0x8ef2ff,
+        angulo: Math.atan2(b.position.x - a.position.x,
+                           b.position.z - a.position.z) + Math.PI / 2,
+        foco: function () {
+          return a.position.clone().add(b.position).multiplyScalar(0.5);
+        }
+      });
+    }
+    sonidoEpico();
+    actualizarEvolucionUI();
+    guardarEstado();
+    return true;
+  }
+  function mensajeDelCielo() {
+    evento.mensajesCielo++;
+    fugazActiva = 1.6;
+    estrellaFugaz.position.set(-60, 66, -95);
+    estrellaFugaz.material.rotation = -0.5;
+    var testigo = criaturas[Math.floor(Math.random() * criaturas.length)];
+    if (!testigo) return;
+    testigo.userData.curiosidad = 100;
+    acuñarConcepto(testigo, "Nara", "vio una señal en el cielo que no entendía");
+    var totalConceptos = Object.keys(palabrasAprendidas).length +
+      Object.keys(compuestos).length;
+    if (!evento.mensajeDescifrado && totalConceptos >= 10) {
+      evento.mensajeDescifrado = true;
+      registrarCronica("⭐ El mensaje del cielo, descifrado",
+        "Con " + totalConceptos + " palabras, la familia por fin entendió " +
+        "la señal: «Bri Sso Tala» — la historia del néctar de luna debe " +
+        "contarse a cada criatura nueva. Así nace un mito.");
+      ui.interaccion.textContent = "⭐ ¡Descifraron el mensaje del cielo!";
+      contarHistoria(testigo,
+        criaturas.filter(function (c) { return c !== testigo; })[0],
+        "el mensaje del cielo: Bri Sso Tala");
+    } else {
+      registrarCronica("⭐ Un mensaje del cielo",
+        testigo.userData.nombre + " vio una luz cruzar el cielo en un " +
+        "patrón extraño. Todavía no lo entienden: lo llamaron «Nara» y " +
+        "quedó como misterio para cuando tengan más palabras.");
+      ui.interaccion.textContent = "⭐ " + testigo.userData.nombre +
+        " vio un mensaje del cielo… aún no lo entienden";
+    }
+    sonidoEpico();
+    actualizarEvolucionUI();
+  }
+
+  /* El corazón de la evolución, una vez por medio segundo */
+  function actualizarEvolucion(dt) {
+    contadorEvolucion += dt;
+    if (contadorEvolucion < 0.5) return;
+    var paso = contadorEvolucion;
+    contadorEvolucion = 0;
+
+    /* Necesidades: ¿hay néctar suficiente cerca? */
+    var doradas = plantas.filter(function (p) { return p.userData.esDorada; });
+    var energiaNectar = doradas.reduce(function (suma, p) {
+      return suma + Math.max(0, p.userData.energia);
+    }, 0);
+    var escasezAntes = escasezNectar;
+    escasezNectar = doradas.length > 0 &&
+      energiaNectar < doradas.length * 30 * 0.28;
+    if (escasezNectar && !escasezAntes) {
+      registrarCronica("🧠 Poco néctar en el hogar",
+        "Las plantas doradas cercanas se agotaron. Para comer tendrán " +
+        "que buscar más lejos y describir el camino con palabras nuevas.");
+      ui.interaccion.textContent = "🧠 Poco néctar cerca: hay que buscar más lejos";
+    }
+
+    /* Emociones y cuidado entre ellas */
+    var necesitada = null;
+    criaturas.forEach(function (criatura) {
+      var c = criatura.userData;
+      c.enfriamientoZona = Math.max(0, c.enfriamientoZona - paso);
+      c.enfriamientoCristal = Math.max(0, c.enfriamientoCristal - paso);
+      c.alegria = Math.max(0, c.alegria - paso * 0.55);
+      c.curiosidad = Math.max(18, c.curiosidad - paso * 0.4);
+      c.calma = Math.max(0, Math.min(100,
+        c.calma + (progresoDia > 0.62 ? paso * 1.4 : -paso * 0.3)));
+      c.tristeza = Math.max(0, c.tristeza - paso * 0.5);
+      if (c.energia < 24) c.tristeza = Math.min(100, c.tristeza + paso * 2.2);
+      c.necesitaCuidado = c.energia < 22 || c.tristeza > 62;
+      if (c.necesitaCuidado && !necesitada) necesitada = criatura;
+      if (c.energia < 24) c.emocion = "cansancio";
+      else if (c.tristeza > 55) c.emocion = "tristeza";
+      else if (c.alegria > 62) c.emocion = "alegría";
+      else if (c.curiosidad > 68) c.emocion = "curiosidad";
+      else c.emocion = "calma";
+
+      /* Lugares: llegar es descubrir y nombrar */
+      var zona = zonaEn(criatura.position);
+      if (zona && c.enfriamientoZona <= 0) {
+        c.enfriamientoZona = 14;
+        var estado = lugaresEstado[zona.id];
+        estado.visitas++;
+        if (!estado.descubierta) {
+          estado.descubierta = true;
+          estado.por = c.nombre;
+          registrarCronica(zona.icono + " Descubrieron " + zona.nombre,
+            c.nombre + " llegó a un sitio nuevo y la familia tuvo que " +
+            "nombrarlo: «" + zona.señal + "» = " + zona.nombre + ".");
+          ui.interaccion.textContent = zona.icono + " " + c.nombre +
+            " descubrió " + zona.nombre + " («" + zona.señal + "»)";
+          estallar(criatura.position, zona.color, 26, 1.6);
+          sonidoEpico();
+        }
+        acuñarConcepto(criatura, zona.señal,
+          "llegó a " + zona.nombre + " y necesitaba nombrarlo");
+        /* Cristales de luz en el valle: recurso nuevo */
+        if (zona.id === "cristales" && c.enfriamientoCristal <= 0) {
+          c.enfriamientoCristal = 22;
+          c.cristales++;
+          cristalesTotales++;
+          c.energia = Math.min(100, c.energia + 10);
+          acuñarConcepto(criatura, "Kira",
+            "aprendió a usar un cristal de luz para recuperar energía");
+          ui.interaccion.textContent = "💎 " + c.nombre +
+            " recogió un cristal de luz (Kira)";
+          estallar(criatura.position, 0x8ef2ff, 20, 1.3);
+          piar(1318);
+        }
+      }
+    });
+    if (necesitada) {
+      var yaLaCuidan = criaturas.some(function (c) {
+        return c.userData.cuidandoA === necesitada.userData.nombre;
+      });
+      if (!yaLaCuidan) {
+        var cuidadora = criaturas.filter(function (c) {
+          return c !== necesitada && c.userData.energia > 45;
+        }).sort(function (a, b) {
+          return distancia(a.position, necesitada.position) -
+                 distancia(b.position, necesitada.position);
+        })[0];
+        if (cuidadora) {
+          cuidadora.userData.cuidandoA = necesitada.userData.nombre;
+          cuidadora.userData.cooldownBusqueda = 0.1;
+          acuñarConcepto(cuidadora, "Aya",
+            "fue a cuidar a " + necesitada.userData.nombre);
+          acuñarConcepto(necesitada,
+            necesitada.userData.energia < 24 ? "Numa" : "Sela",
+            "se sintió " + necesitada.userData.emocion +
+            " y su familia vino a cuidarla");
+          ui.interaccion.textContent = "💛 " + cuidadora.userData.nombre +
+            " va a cuidar a " + necesitada.userData.nombre;
+        }
+      } else {
+        criaturas.forEach(function (c) {
+          if (c.userData.cuidandoA === necesitada.userData.nombre &&
+              distancia(c.position, necesitada.position) < 4.2) {
+            necesitada.userData.energia = Math.min(100,
+              necesitada.userData.energia + paso * 3.2);
+            necesitada.userData.tristeza = Math.max(0,
+              necesitada.userData.tristeza - paso * 6);
+            necesitada.userData.calma = Math.min(100,
+              necesitada.userData.calma + paso * 5);
+            c.userData.alegria = Math.min(100, c.userData.alegria + paso * 2);
+          }
+        });
+      }
+    }
+
+    /* Expediciones: salir, explorar, volver y contar */
+    if (!expedicion.activa && criaturas.length >= 4) {
+      expedicion.proxima -= paso;
+      if (expedicion.proxima <= 0) iniciarExpedicion(false);
+    }
+    if (expedicion.activa) {
+      expedicion.tiempo += paso;
+      var zonaExp = zonaPorId(expedicion.zonaId);
+      var exploradoras = criaturas.filter(function (c) {
+        return expedicion.exploradoras.indexOf(c.userData.nombre) >= 0;
+      });
+      if (expedicion.fase === "salir" && zonaExp) {
+        var llegaron = exploradoras.every(function (c) {
+          return Math.hypot(c.position.x - zonaExp.x,
+                            c.position.z - zonaExp.z) < zonaExp.radio;
+        });
+        if (llegaron || expedicion.tiempo > 34) {
+          expedicion.fase = "explorar";
+          expedicion.tiempo = 0;
+          ui.interaccion.textContent = "👥 Las exploradoras llegaron a " +
+            zonaExp.nombre + ": a descubrir y nombrar";
+          exploradoras.forEach(function (c) {
+            c.userData.curiosidad = 100;
+            c.userData.cooldownBusqueda = 0.1;
+          });
+        }
+      } else if (expedicion.fase === "explorar") {
+        if (expedicion.tiempo > 18) {
+          expedicion.fase = "volver";
+          expedicion.tiempo = 0;
+          exploradoras.forEach(function (c) {
+            acuñarConcepto(c, "Runa", "empezó el camino de vuelta a casa");
+            c.userData.cooldownBusqueda = 0.1;
+          });
+          ui.interaccion.textContent = "🏃 Las exploradoras vuelven a contar lo visto";
+        }
+      } else if (expedicion.fase === "volver") {
+        var enCasa = exploradoras.every(function (c) {
+          return Math.hypot(c.position.x, c.position.z) < 9;
+        });
+        if (enCasa || expedicion.tiempo > 36) terminarExpedicion();
+      }
+    }
+
+    /* Semilla Estrella: solo crece si cooperan dos */
+    if (!cooperacion.activa && criaturas.length >= 2 &&
+        semilla.crecimiento < 100) {
+      cooperacion.proxima -= paso;
+      if (cooperacion.proxima <= 0) {
+        var voluntarias = criaturas.filter(function (c) {
+          return c.userData.rol !== "exploradora";
+        }).sort(function (a, b) {
+          return b.userData.energia - a.userData.energia;
+        }).slice(0, 2);
+        if (voluntarias.length < 2) {
+          cooperacion.proxima = 12;
+          actualizarEvolucionUI();
+          return;
+        }
+        cooperacion.activa = true;
+        cooperacion.tiempo = 0;
+        cooperacion.participantes = voluntarias.map(function (c) {
+          return c.userData.nombre;
+        });
+        voluntarias.forEach(function (c) {
+          acuñarConcepto(c, "Sima", "descubrió la Semilla Estrella junto al hogar");
+          acuñarConcepto(c, "Ilo", "entendió que sola no podía hacerla crecer");
+          c.userData.cooldownBusqueda = 0.1;
+        });
+        ui.interaccion.textContent = "🌱 " +
+          cooperacion.participantes.join(" y ") +
+          " cooperan con la Semilla Estrella";
+      }
+    }
+    if (cooperacion.activa) {
+      cooperacion.tiempo += paso;
+      var presentes = criaturas.filter(function (c) {
+        return cooperacion.participantes.indexOf(c.userData.nombre) >= 0 &&
+          Math.hypot(c.position.x - 3.6, c.position.z + 3.6) < 5.2;
+      });
+      if (presentes.length >= 2) {
+        var antes = semilla.crecimiento;
+        semilla.crecimiento = Math.min(100,
+          semilla.crecimiento + paso * 1.55);
+        if (Math.floor(antes / 25) < Math.floor(semilla.crecimiento / 25) &&
+            semilla.crecimiento < 100) {
+          registrarCronica("🌱 La Semilla Estrella creció",
+            cooperacion.participantes.join(" y ") + " cooperaron y la " +
+            "semilla llegó a " + Math.round(semilla.crecimiento) +
+            "%. Sola no crece: necesita a la familia junta.");
+          ui.interaccion.textContent = "🌱 ¡La Semilla Estrella creció a " +
+            Math.round(semilla.crecimiento) + "% cooperando!";
+          estallar(new THREE.Vector3(3.6, 1, -3.6), 0xffd94d, 30, 1.8);
+          sonidoNacimiento();
+        }
+        actualizarSemillaVisual();
+      }
+      if (semilla.crecimiento >= 100 && !semilla.florecio) {
+        semilla.florecio = true;
+        semilla.cooperaciones++;
+        registrarCronica("🌸 Floreció la Semilla Estrella",
+          "Cooperando, la familia hizo florecer la Semilla Estrella. " +
+          "Desde hoy es el Árbol de las Historias: bajo sus hojas se " +
+          "cuentan lo que aprendieron. Sima + Tala = SimaTala.");
+        ui.interaccion.textContent = "🌸 ¡Floreció la Semilla Estrella cooperando!";
+        acuñarConcepto(presentes[0] || criaturas[0], "Tala",
+          "contó la historia de la semilla que floreció");
+        sonidoEpico();
+        actualizarSemillaVisual();
+      }
+      if (cooperacion.tiempo > 20 || semilla.crecimiento >= 100) {
+        if (presentes.length >= 2) semilla.cooperaciones++;
+        cooperacion.activa = false;
+        cooperacion.tiempo = 0;
+        cooperacion.participantes = [];
+        cooperacion.proxima = 42;
+        criaturas.forEach(function (c) {
+          c.userData.cooldownBusqueda = Math.min(
+            c.userData.cooldownBusqueda, 0.3);
+        });
+      }
+    }
+
+    /* Eventos del cielo */
+    if (dia % 5 === 0 && progresoDia > 0.62 &&
+        evento.lunaCristalDia !== dia) {
+      activarLunaCristal(false);
+    }
+    if (evento.lunaCristalActiva && progresoDia < 0.5) {
+      evento.lunaCristalActiva = false;
+      registrarCronica("🌅 Amaneció tras la Luna de Cristal",
+        "Bri volvió a su brillo de siempre, pero la familia ya tenía " +
+        "una palabra nueva para lo que vio: BriKira.");
+    }
+    evento.proximoMensaje -= paso;
+    if (evento.proximoMensaje <= 0) {
+      evento.proximoMensaje = 85 + Math.random() * 70;
+      mensajeDelCielo();
+    }
+
+    /* Círculo de historias: de noche, alguien cuenta */
+    contadorHistoria -= paso;
+    if (contadorHistoria <= 0) {
+      contadorHistoria = 48 + Math.random() * 30;
+      if (criaturas.length >= 2) {
+        var narradora = criaturas.slice().sort(function (a, b) {
+          return Object.keys(b.userData.conocimiento).length -
+                 Object.keys(a.userData.conocimiento).length;
+        })[0];
+        var oyentes = criaturas.filter(function (c) { return c !== narradora; });
+        var oyente = oyentes[Math.floor(Math.random() * oyentes.length)];
+        var temas = [
+          "la primera vez que vieron a Bri, la luna",
+          "cuando probaron el Sso dorado por primera vez",
+          "el camino a " + (ZONAS.filter(function (z) {
+            return lugaresEstado[z.id].descubierta && z.id !== "hogar";
+          })[0] || ZONAS[1]).nombre,
+          "la noche de la Luna de Cristal",
+          "cómo la Semilla Estrella solo crece cooperando"
+        ];
+        contarHistoria(narradora, oyente,
+          temas[Math.floor(Math.random() * temas.length)]);
+      }
+    }
+
+    /* La necesidad que manda ahora mismo */
+    if (necesitada) {
+      necesidadActual = "cuidar a " + necesitada.userData.nombre +
+        " (" + necesitada.userData.emocion + ")";
+    } else if (escasezNectar) {
+      necesidadActual = "buscar Sso más lejos y describir el camino";
+    } else if (expedicion.activa) {
+      var ze = zonaPorId(expedicion.zonaId);
+      necesidadActual = expedicion.fase === "volver"
+        ? "volver y explicar lo descubierto"
+        : "explorar " + (ze ? ze.nombre : "un lugar nuevo") + " y nombrarlo";
+    } else if (cooperacion.activa) {
+      necesidadActual = "cooperar para que crezca la Semilla Estrella";
+    } else if (conceptosPorEnseñar.length) {
+      necesidadActual = "enseñar «" + conceptosPorEnseñar[0].señal +
+        "» = " + conceptosPorEnseñar[0].significado;
+    } else {
+      necesidadActual = "conocerse, explorar y contar historias";
+    }
+    actualizarEvolucionUI();
+  }
+
+  /* Diccionario e historias (botón 📖) */
+  function pintarHistorias() {
+    var caja = $("historiasContenido");
+    caja.innerHTML = "";
+    function titulo(texto) {
+      var h = document.createElement("h3");
+      h.textContent = texto;
+      caja.appendChild(h);
+    }
+    function fila(izq, der) {
+      var d = document.createElement("div");
+      d.className = "conceptoFila";
+      var a = document.createElement("span"); a.textContent = izq;
+      var b = document.createElement("b"); b.textContent = der;
+      d.appendChild(a); d.appendChild(b);
+      caja.appendChild(d);
+    }
+    function parrafo(texto) {
+      var p = document.createElement("p");
+      p.textContent = texto;
+      caja.appendChild(p);
+    }
+    var fase = faseLunar();
+    titulo("🌙 Hoy en Zorvath");
+    fila("Día " + dia + " · " + momentoDia(),
+         fase.icono + " Bri · " + fase.nombre);
+    fila("Familia", criaturas.map(function (c) {
+      return c.userData.nombre + " (" + c.userData.emocion + ")";
+    }).join(", "));
+    fila("Grupos", expedicion.activa
+      ? "Exploradoras: " + expedicion.exploradoras.join(" y ") +
+        " · Guardianas: " + expedicion.guardianas.join(", ")
+      : "Todas juntas en el Hogar de Luz");
+    fila("🌱 Semilla Estrella", Math.round(semilla.crecimiento) + "%" +
+      (semilla.florecio ? " · floreció 🌸" : " · crece cooperando"));
+    fila("💎 Cristales de luz", String(cristalesTotales));
+    fila("🧠 Necesidad actual", necesidadActual);
+
+    titulo("🗣 Diccionario compartido (" +
+      Object.keys(palabrasAprendidas).length + " palabras)");
+    var categorias = {};
+    Object.keys(palabrasAprendidas).forEach(function (s) {
+      var cat = LEXICO[s] ? LEXICO[s].categoria : "💬 Primeras palabras";
+      if (!categorias[cat]) categorias[cat] = [];
+      categorias[cat].push(s);
+    });
+    Object.keys(categorias).sort().forEach(function (cat) {
+      parrafo(cat);
+      categorias[cat].sort().forEach(function (s) {
+        fila(s, palabrasAprendidas[s]);
+      });
+    });
+    if (Object.keys(compuestos).length) {
+      parrafo("✨ Palabras compuestas");
+      Object.keys(compuestos).sort().forEach(function (s) {
+        fila(s, compuestos[s]);
+      });
+    }
+    if (conceptosPorEnseñar.length) {
+      titulo("🌱 Acuñadas, aún por enseñar");
+      conceptosPorEnseñar.forEach(function (p) {
+        fila(p.señal + " (" + p.autor + ")", p.significado);
+      });
+    }
+    titulo("📍 Lugares con nombre");
+    ZONAS.forEach(function (z) {
+      var e = lugaresEstado[z.id];
+      fila(z.icono + " " + z.señal + " · " + z.nombre,
+        e.descubierta
+          ? "descubierto" + (e.por ? " por " + e.por : "") +
+            " · " + e.visitas + " visitas"
+          : "aún sin descubrir");
+    });
+    titulo("📖 Crónica de Zorvath (" + historiasContadas +
+      " historias contadas)");
+    if (!cronica.length) parrafo("Todavía no hay historias. Toca JUGAR y mira cómo nacen.");
+    cronica.slice().reverse().forEach(function (item) {
+      var d = document.createElement("div");
+      d.className = "historiaItem";
+      var b = document.createElement("b");
+      b.textContent = "Día " + item.dia + " · " + item.titulo;
+      var p = document.createElement("p");
+      p.textContent = item.texto;
+      d.appendChild(b); d.appendChild(p);
+      caja.appendChild(d);
+    });
+  }
+  function abrirHistorias() {
+    pintarHistorias();
+    $("veloHistorias").hidden = false;
+  }
+  function cerrarHistorias() { $("veloHistorias").hidden = true; }
+  $("btnHistorias").addEventListener("click", abrirHistorias);
+  $("btnCerrarHistorias").addEventListener("click", cerrarHistorias);
+  $("btnSeguirHistorias").addEventListener("click", cerrarHistorias);
+  $("veloHistorias").addEventListener("click", function (e) {
+    if (e.target === $("veloHistorias")) cerrarHistorias();
+  });
 
   /* ================= Días, nacimientos y panel ================= */
   function actualizarDia(dt) {
@@ -2756,6 +3941,11 @@
       progresoDia = 0;
       dia++;
       ui.dia.textContent = dia;
+      var faseNueva = faseLunar();
+      registrarCronica(faseNueva.icono + " Día " + dia + ": " + faseNueva.nombre,
+        "Bri cambió de forma otra vez. La familia ya distingue " +
+        "Aru (día), Nilo (noche) y las fases de la luna.");
+      actualizarEvolucionUI();
       plantas.forEach(function (planta) {
         if (planta.userData.tipo === "agotado" && Math.random() > 0.4) {
           planta.userData.tipo = planta.userData.esDorada ? "nectar" : "normal";
@@ -2857,10 +4047,17 @@
       (restoHoras ? " y " + restoHoras + " h" : "");
   }
   function actualizarPalabrasUI() {
-    var lista = Object.keys(palabrasAprendidas).map(function (s) {
-      return s + " = " + palabrasAprendidas[s];
+    var claves = Object.keys(palabrasAprendidas);
+    if (!claves.length) { ui.palabras.textContent = "Ninguna"; return; }
+    var ultimas = claves.slice(-4).map(function (x) {
+      return x + " = " + palabrasAprendidas[x];
     });
-    ui.palabras.textContent = lista.length ? lista.join(", ") : "Ninguna";
+    ui.palabras.textContent = claves.length + " compartidas" +
+      (Object.keys(compuestos).length
+        ? " + " + Object.keys(compuestos).length + " compuestas" : "") +
+      (conceptosPorEnseñar.length
+        ? " · " + conceptosPorEnseñar.length + " por enseñar" : "") +
+      " · " + ultimas.join(", ") + " · 📖 diccionario";
   }
   function nacerCriatura(conEscena) {
     if (criaturas.length >= MAX_CRIATURAS) return null;
@@ -2873,6 +4070,16 @@
     bebe.userData.creciendo = true;
     bebe.scale.setScalar(bebe.userData.perfil.escala * 0.5);
     ui.interaccion.textContent = "¡Nació " + bebe.userData.nombre + "!";
+    var narradoraBebe = criaturas.filter(function (c) {
+      return c !== bebe;
+    }).sort(function (a, b) {
+      return Object.keys(b.userData.conocimiento).length -
+             Object.keys(a.userData.conocimiento).length;
+    })[0];
+    if (narradoraBebe) {
+      contarHistoria(narradoraBebe, bebe,
+        "la historia de Zorvath: Bri, Sso y BriSso, el néctar de luna");
+    }
     if (conEscena) {
       sonidoNacimiento();
       iniciarEscena({
@@ -2896,7 +4103,26 @@
     if (!criaturas.length || !plantas.length) return;
     try {
       localStorage.setItem(CLAVE_PLANETA, JSON.stringify({
-        v: 1,
+        v: 2,
+        conceptosPorEnseñar: conceptosPorEnseñar,
+        cronica: cronica.slice(-80),
+        lugaresEstado: lugaresEstado,
+        expedicion: { activa: expedicion.activa, fase: expedicion.fase,
+          zonaId: expedicion.zonaId, tiempo: expedicion.tiempo,
+          exploradoras: expedicion.exploradoras,
+          guardianas: expedicion.guardianas,
+          descubrimientos: expedicion.descubrimientos,
+          completadas: expedicion.completadas, proxima: expedicion.proxima },
+        semilla: semilla,
+        evento: { lunaCristalDia: evento.lunaCristalDia,
+          lunaCristalActiva: evento.lunaCristalActiva,
+          mensajesCielo: evento.mensajesCielo,
+          mensajeDescifrado: evento.mensajeDescifrado,
+          lunasCristal: evento.lunasCristal },
+        compuestos: compuestos,
+        cristalesTotales: cristalesTotales,
+        historiasContadas: historiasContadas,
+        migracionV2Hecha: migracionV2Hecha,
         guardadoEn: Date.now(),
         dia: dia,
         progresoDia: progresoDia,
@@ -2918,6 +4144,11 @@
             crecimiento: c.userData.crecimiento,
             haVistoOtra: c.userData.haVistoOtra,
             conocimiento: c.userData.conocimiento,
+            emocion: c.userData.emocion, grupo: c.userData.grupo,
+            rol: c.userData.rol, cristales: c.userData.cristales,
+            alegria: c.userData.alegria, curiosidad: c.userData.curiosidad,
+            calma: c.userData.calma, tristeza: c.userData.tristeza,
+            historiasEscuchadas: c.userData.historiasEscuchadas,
             memoriaSeñales: c.userData.memoriaSeñales.slice(-24)
           };
         }),
@@ -2932,7 +4163,8 @@
       var crudo = localStorage.getItem(CLAVE_PLANETA);
       if (!crudo) return null;
       var datos = JSON.parse(crudo);
-      if (!datos || datos.v !== 1 || !Array.isArray(datos.criaturas)) return null;
+      if (!datos || (datos.v !== 1 && datos.v !== 2) ||
+          !Array.isArray(datos.criaturas)) return null;
       return datos;
     } catch (e) { return null; }
   }
@@ -2994,7 +4226,86 @@
       if (Array.isArray(g.memoriaSeñales)) {
         c.userData.memoriaSeñales = g.memoriaSeñales.slice(-24);
       }
+      if (typeof g.emocion === "string") c.userData.emocion = g.emocion;
+      if (typeof g.grupo === "string") c.userData.grupo = g.grupo;
+      if (typeof g.rol === "string") c.userData.rol = g.rol;
+      c.userData.cristales = Math.max(0,
+        Math.floor(numeroSeguro(g.cristales, 0, 0, 99999)));
+      c.userData.alegria = numeroSeguro(g.alegria, 40, 0, 100);
+      c.userData.curiosidad = numeroSeguro(g.curiosidad, 70, 0, 100);
+      c.userData.calma = numeroSeguro(g.calma, 50, 0, 100);
+      c.userData.tristeza = numeroSeguro(g.tristeza, 0, 0, 100);
+      c.userData.historiasEscuchadas = Math.max(0,
+        Math.floor(numeroSeguro(g.historiasEscuchadas, 0, 0, 99999)));
     });
+    /* Estado v2.0: si el guardado es v1, nace con valores sanos */
+    if (Array.isArray(datos.conceptosPorEnseñar)) {
+      conceptosPorEnseñar = datos.conceptosPorEnseñar.filter(function (x) {
+        return x && LEXICO[x.señal];
+      });
+    }
+    if (Array.isArray(datos.cronica)) {
+      cronica = datos.cronica.filter(function (x) {
+        return x && typeof x.titulo === "string";
+      }).slice(-80);
+    }
+    if (datos.lugaresEstado && typeof datos.lugaresEstado === "object") {
+      ZONAS.forEach(function (z) {
+        var e = datos.lugaresEstado[z.id];
+        if (e) lugaresEstado[z.id] = {
+          descubierta: !!e.descubierta || z.id === "hogar",
+          visitas: Math.max(0, Math.floor(numeroSeguro(e.visitas, 0, 0, 99999))),
+          por: typeof e.por === "string" ? e.por : "" };
+      });
+    }
+    if (datos.expedicion && typeof datos.expedicion === "object") {
+      expedicion.activa = !!datos.expedicion.activa;
+      expedicion.fase = typeof datos.expedicion.fase === "string"
+        ? datos.expedicion.fase : "";
+      expedicion.zonaId = typeof datos.expedicion.zonaId === "string"
+        ? datos.expedicion.zonaId : "";
+      expedicion.tiempo = numeroSeguro(datos.expedicion.tiempo, 0, 0, 9999);
+      expedicion.exploradoras = Array.isArray(datos.expedicion.exploradoras)
+        ? datos.expedicion.exploradoras : [];
+      expedicion.guardianas = Array.isArray(datos.expedicion.guardianas)
+        ? datos.expedicion.guardianas : [];
+      expedicion.descubrimientos =
+        Array.isArray(datos.expedicion.descubrimientos)
+          ? datos.expedicion.descubrimientos : [];
+      expedicion.completadas = Math.max(0, Math.floor(
+        numeroSeguro(datos.expedicion.completadas, 0, 0, 99999)));
+      expedicion.proxima = numeroSeguro(datos.expedicion.proxima, 40, 5, 9999);
+      if (expedicion.activa && criaturas.length < 3) expedicion.activa = false;
+    }
+    if (datos.semilla && typeof datos.semilla === "object") {
+      semilla.crecimiento = numeroSeguro(datos.semilla.crecimiento, 8, 0, 100);
+      semilla.cooperaciones = Math.max(0, Math.floor(
+        numeroSeguro(datos.semilla.cooperaciones, 0, 0, 99999)));
+      semilla.florecio = !!datos.semilla.florecio;
+    }
+    if (datos.evento && typeof datos.evento === "object") {
+      evento.lunaCristalDia = Math.max(0, Math.floor(
+        numeroSeguro(datos.evento.lunaCristalDia, 0, 0, 9999999)));
+      evento.lunaCristalActiva = !!datos.evento.lunaCristalActiva;
+      evento.mensajesCielo = Math.max(0, Math.floor(
+        numeroSeguro(datos.evento.mensajesCielo, 0, 0, 99999)));
+      evento.mensajeDescifrado = !!datos.evento.mensajeDescifrado;
+      evento.lunasCristal = Math.max(0, Math.floor(
+        numeroSeguro(datos.evento.lunasCristal, 0, 0, 99999)));
+    }
+    if (datos.compuestos && typeof datos.compuestos === "object") {
+      compuestos = {};
+      Object.keys(datos.compuestos).forEach(function (k) {
+        if (typeof datos.compuestos[k] === "string") {
+          compuestos[k] = datos.compuestos[k];
+        }
+      });
+    }
+    cristalesTotales = Math.max(0, Math.floor(
+      numeroSeguro(datos.cristalesTotales, 0, 0, 999999)));
+    historiasContadas = Math.max(0, Math.floor(
+      numeroSeguro(datos.historiasContadas, 0, 0, 999999)));
+    migracionV2Hecha = !!datos.migracionV2Hecha;
     if (Array.isArray(datos.plantas)) {
       plantas.forEach(function (planta, indice) {
         var g = datos.plantas[indice];
@@ -3033,7 +4344,9 @@
   function simularSegundosPlaneta(segSim) {
     var resumen = {
       segSim: segSim, diasPasaron: 0, nacieron: [], encuentros: 0,
-      palabrasNuevas: [], nectar: 0, primerEncuentroNuevo: false
+      palabrasNuevas: [], nectar: 0, primerEncuentroNuevo: false,
+      historiasNuevas: 0, expediciones: 0, semillaAvance: 0,
+      eventoTexto: ""
     };
     if (!(segSim > 0)) return resumen;
 
@@ -3071,8 +4384,9 @@
     encuentrosTotales += encuentros;
     resumen.encuentros = encuentros;
 
-    var significados = ["néctar", "luna", "amigo"];
-    var umbrales = [2, 9, 22];
+    asegurarBriSso();
+    var significados = ["amigo"];
+    var umbrales = [2];
     var yaAprendidas = Object.keys(palabrasAprendidas).length;
     significados.forEach(function (significado) {
       var yaLaSaben = Object.keys(palabrasAprendidas).some(function (s) {
@@ -3080,7 +4394,9 @@
       });
       if (yaLaSaben || segSim < 60) return;
       if (encuentros < umbrales[Math.min(yaAprendidas, 2)]) return;
-      var libres = bancoSeñales.filter(function (s) { return !palabrasAprendidas[s]; });
+      var libres = ["Zuu", "Kri", "Muu", "Tsi"].filter(function (s) {
+        return !palabrasAprendidas[s];
+      });
       if (!libres.length) return;
       var señal = libres[Math.floor(Math.random() * libres.length)];
       palabrasAprendidas[señal] = significado;
@@ -3135,9 +4451,94 @@
       c.userData.etiqueta.classList.remove("hablando");
     });
 
+    /* v2.0 sin ti: conceptos, expediciones, semilla e historias */
+    var ordenConceptos = ["Hara", "Aru", "Nilo", "Ima", "Elo", "Ula",
+      "Miri", "Tova", "Aya", "Kalo", "Luma", "Sira", "Kora", "Jara",
+      "Numa", "Sela", "Runa", "Eli", "Ilo", "Sima", "Kira", "Tala",
+      "Ono", "Vena", "Tilo", "Nara"];
+    var cupoConceptos = Math.min(6, ordenConceptos.length,
+      Math.floor(segSim / 240) + Math.floor(resumen.diasPasaron / 2));
+    ordenConceptos.forEach(function (señal) {
+      if (cupoConceptos <= 0 || palabrasAprendidas[señal]) return;
+      cupoConceptos--;
+      palabrasAprendidas[señal] = LEXICO[señal].significado;
+      conceptosPorEnseñar = conceptosPorEnseñar.filter(function (x) {
+        return x.señal !== señal;
+      });
+      criaturas.forEach(function (c) {
+        c.userData.conocimiento[señal] = LEXICO[señal].significado;
+      });
+      resumen.palabrasNuevas.push(señal + " = " + LEXICO[señal].significado);
+      var zonaConcepto = ZONAS.filter(function (z) {
+        return z.señal === señal;
+      })[0];
+      if (zonaConcepto) {
+        lugaresEstado[zonaConcepto.id].descubierta = true;
+        lugaresEstado[zonaConcepto.id].visitas += 1;
+      }
+    });
+    revisarCompuestos(criaturas[0]);
+    if (criaturas.length >= 4 && segSim >= 300) {
+      resumen.expediciones = Math.min(3, Math.floor(segSim / 420));
+      expedicion.completadas += resumen.expediciones;
+      if (resumen.expediciones > 0) {
+        registrarCronica("👥 Expediciones mientras no estabas",
+          "Salieron " + resumen.expediciones +
+          " expediciones: unas exploraban lugares con nombre y las " +
+          "demás cuidaban el Hogar de Luz. Al volver, se contaron todo.");
+      }
+    }
+    if (criaturas.length >= 2 && semilla.crecimiento < 100) {
+      var avanceSemilla = Math.min(25, 100 - semilla.crecimiento,
+        segSim / 90);
+      semilla.crecimiento += avanceSemilla;
+      resumen.semillaAvance = Math.round(avanceSemilla);
+      if (semilla.crecimiento >= 100 && !semilla.florecio) {
+        semilla.florecio = true;
+        registrarCronica("🌸 Floreció la Semilla Estrella",
+          "Cooperando mientras no estabas, la familia la hizo florecer. " +
+          "Ya es el Árbol de las Historias.");
+      }
+      actualizarSemillaVisual();
+    }
+    resumen.historiasNuevas = Math.min(6,
+      Math.floor(segSim / 300) + resumen.nacieron.length);
+    if (resumen.historiasNuevas > 0) {
+      historiasContadas += resumen.historiasNuevas;
+      registrarCronica("📖 Historias mientras no estabas",
+        "Se contaron " + resumen.historiasNuevas +
+        " historias: de Bri, del Sso dorado y de los lugares con nombre. " +
+        "Así se pasa la mitología de Zorvath.");
+    }
+    var diaAntesEvento = dia - resumen.diasPasaron;
+    for (var de = diaAntesEvento + 1; de <= dia; de++) {
+      if (de % 5 === 0 && evento.lunaCristalDia !== de) {
+        evento.lunaCristalDia = de;
+        evento.lunasCristal++;
+        resumen.eventoTexto = "🌙✨ Hubo Luna de Cristal el Día " + de;
+        registrarCronica("🌙✨ La Luna de Cristal",
+          "El Día " + de + " Bri brilló como cristal y el néctar " +
+          "dorado volvió a las plantas.");
+      }
+    }
+    if (segSim >= 600) {
+      evento.mensajesCielo += Math.floor(segSim / 1800);
+      if (!evento.mensajeDescifrado &&
+          Object.keys(palabrasAprendidas).length +
+            Object.keys(compuestos).length >= 10) {
+        evento.mensajeDescifrado = true;
+        resumen.eventoTexto = (resumen.eventoTexto
+          ? resumen.eventoTexto + " · " : "") +
+          "⭐ Descifraron el mensaje del cielo";
+        registrarCronica("⭐ El mensaje del cielo, descifrado",
+          "Con su diccionario crecido entendieron la señal: " +
+          "«Bri Sso Tala», la historia del néctar de luna.");
+      }
+    }
     ui.dia.textContent = dia;
     ui.cantidad.textContent = criaturas.length;
     actualizarPalabrasUI();
+    actualizarEvolucionUI();
     dibujarEnergias();
     if (resumen.nacieron.length) {
       ui.interaccion.textContent = "Nació " + resumen.nacieron.join(", ") +
@@ -3197,6 +4598,25 @@
     lista.appendChild(filaResumen("🗣 Palabras nuevas",
       resumen.palabrasNuevas.length ? resumen.palabrasNuevas.join(", ") : "Ninguna esta vez"));
     lista.appendChild(filaResumen("🍯 Néctar probado", resumen.nectar + " veces"));
+    if (resumen.expediciones) {
+      lista.appendChild(filaResumen("👥 Expediciones",
+        resumen.expediciones + " salidas y reencuentros"));
+    }
+    if (resumen.historiasNuevas) {
+      lista.appendChild(filaResumen("📖 Historias contadas",
+        String(resumen.historiasNuevas)));
+    }
+    if (resumen.semillaAvance) {
+      lista.appendChild(filaResumen("🌱 Semilla Estrella",
+        "+" + resumen.semillaAvance + "% cooperando · ahora " +
+        Math.round(semilla.crecimiento) + "%"));
+    }
+    if (resumen.eventoTexto) {
+      lista.appendChild(filaResumen("🌟 Evento", resumen.eventoTexto));
+    }
+    lista.appendChild(filaResumen("🗣 Diccionario",
+      Object.keys(palabrasAprendidas).length + " palabras + " +
+      Object.keys(compuestos).length + " compuestas · botón 📖"));
     lista.appendChild(filaResumen("👨‍👩‍👧 Familia ahora",
       criaturas.map(function (c) { return c.userData.nombre; }).join(", ")));
     pausadoAntesResumen = pausado;
@@ -3262,6 +4682,28 @@
             }).join(", ")
           : "Ninguna todavía"],
       ["🍯 Néctar probado", nectarComidoTotal + " veces"],
+      ["🌙 Bri hoy", faseLunar().icono + " " + faseLunar().nombre +
+        " · " + momentoDia()],
+      ["👥 Grupos", expedicion.activa
+        ? "Exploradoras " + expedicion.exploradoras.join(" y ") +
+          " (" + expedicion.fase + ") · Guardianas " +
+          expedicion.guardianas.join(", ")
+        : "Todas juntas · " + expedicion.completadas +
+          " expediciones completadas"],
+      ["📍 Lugares con nombre", ZONAS.filter(function (z) {
+          return lugaresEstado[z.id].descubierta;
+        }).map(function (z) { return z.señal; }).join(", ") +
+        " (" + ZONAS.filter(function (z) {
+          return lugaresEstado[z.id].descubierta;
+        }).length + " de " + ZONAS.length + ")"],
+      ["🌱 Semilla Estrella", Math.round(semilla.crecimiento) + "%" +
+        (semilla.florecio ? " · floreció 🌸" : " · crece cooperando")],
+      ["🌟 Eventos", evento.lunasCristal + " Lunas de Cristal · " +
+        evento.mensajesCielo + " mensajes del cielo" +
+        (evento.mensajeDescifrado ? " (descifrado ⭐)" : "")],
+      ["📖 Historias", historiasContadas + " contadas · " +
+        cronica.length + " en la crónica"],
+      ["🧠 Necesidad actual", necesidadActual],
       ["⏩ Velocidad", "×" + velocidadSimulacion],
       ["💾 Guardado", yaEmpezo ? "Automático en este celular ✓"
                                 : "Toca JUGAR para empezar a guardar"]
@@ -3368,6 +4810,33 @@
     cerrarPanelDueno();
     toast("💬 ¡A encontrarse, familia de Zorvath!");
   });
+  $("btnDuenoExpedicion").addEventListener("click", function () {
+    if (!jugando) { toast("Entra con JUGAR primero, socio."); return; }
+    if (expedicion.activa) {
+      toast("Ya hay una expedición en camino, socio 👥");
+      return;
+    }
+    if (criaturas.length < 3) {
+      toast("Faltan criaturas: la expedición nace cuando la familia crezca 👥");
+      return;
+    }
+    cerrarPanelDueno();
+    iniciarExpedicion(true);
+    toast("👥 ¡Expedición en marcha! Unas exploran, otras cuidan el hogar.");
+  });
+  $("btnDuenoLuna").addEventListener("click", function () {
+    if (!jugando) { toast("Entra con JUGAR primero, socio."); return; }
+    cerrarPanelDueno();
+    if (activarLunaCristal(true)) {
+      toast("🌙✨ Luna de Cristal sobre Zorvath, socio.");
+    } else {
+      toast("La Luna de Cristal ya está brillando, socio 🌙✨");
+    }
+  });
+  $("btnDuenoHistorias").addEventListener("click", function () {
+    cerrarPanelDueno();
+    abrirHistorias();
+  });
   $("btnDuenoGuardar").addEventListener("click", function () {
     if (!yaEmpezo) { toast("Primero toca JUGAR, socio."); return; }
     guardarEstado();
@@ -3409,11 +4878,12 @@
     privado: "🌌 Zorvath — El Planeta Púrpura es mi planeta privado por ahora. " +
              "© 2026 Héctor Valencia.",
     familia: "🌌 Familia, les comparto Zorvath — El Planeta Púrpura: Lira, Kael, " +
-             "Mora, Vex y Zin viven, buscan néctar dorado e inventan su idioma. " +
+             "Mora, Vex y Zin nombran lugares, sienten, salen de expedición " +
+             "y se cuentan historias: Bri = luna, Sso = néctar. " +
              "¡Entren a verlos! © 2026 Héctor Valencia.",
     publico: "🌌 ¡Conoce Zorvath — El Planeta Púrpura! Un planeta de dos lunas " +
-             "donde Lira, Kael, Mora, Vex y Zin buscan néctar dorado, se " +
-             "encuentran e inventan un idioma: Zuu, Kri, Muu… " +
+             "donde Lira, Kael, Mora, Vex y Zin inventan un idioma, nombran " +
+             "lugares, cooperan y crean su mitología: Bri, Sso, BriSso… " +
              "© 2026 Héctor Valencia."
   };
   var modoCompartir = "privado";
@@ -3539,6 +5009,27 @@
     islasFlotantes.position.y = Math.sin(t * 0.32) * 0.9;
     islasFlotantes.rotation.y = t * 0.005;
     lago.material.opacity = 0.28 + Math.sin(t * 1.8) * 0.09;
+    zonasVisuales.forEach(function (zv, iz) {
+      var descubierta = lugaresEstado[zv.zona.id].descubierta;
+      zv.orbe.position.y = 3.4 + Math.sin(t * 1.6 + iz * 1.3) * 0.35;
+      zv.orbe.material.opacity = descubierta ? 0.95 : 0.35;
+      zv.anillo.material.opacity = (descubierta ? 0.5 : 0.18) +
+        Math.sin(t * 2 + iz) * 0.12;
+      zv.anillo.rotation.z = t * 0.25 + iz;
+    });
+    if (semillaVisual) {
+      var pulsoSemilla = 1 + Math.sin(t * 2.4) * 0.05 +
+        (cooperacion.activa ? 0.08 : 0);
+      semillaVisual.base.scale.set(pulsoSemilla, 1.25 * pulsoSemilla,
+        pulsoSemilla);
+      semillaVisual.halo.scale.setScalar(
+        1 + Math.sin(t * 1.8) * 0.12 + (cooperacion.activa ? 0.25 : 0));
+    }
+    if (evento.lunaCristalActiva) {
+      luna1.userData.halo.scale.setScalar(
+        luna1.userData.radio * (7.4 + Math.sin(t * 2.2) * 0.8));
+      luzAmbiente.intensity += 0.35;
+    }
     estrellasA.material.opacity = 0.78 + Math.sin(t * 2.2) * 0.16;
     estrellasB.material.opacity = 0.72 + Math.cos(t * 1.7) * 0.2;
 
@@ -3581,6 +5072,7 @@
         animarCriatura(c);
       });
       procesarComunicacion(dt);
+      actualizarEvolucion(dt);
       actualizarDia(dt);
       actualizarPanel(dtReal);
     } else {
